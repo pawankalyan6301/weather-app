@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather Alert Widget</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .weather-card {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 250px;
+      transition: 0.3s ease;
+    }
+
+    .location {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .weather-icon {
+      font-size: 48px;
+      margin: 10px 0;
+    }
+
+    .temperature {
+      font-size: 36px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .description {
+      font-size: 18px;
+      color: #555;
+    }
+
+    .alert {
+      border: 3px solid red !important;
+      background-color: #ffe6e6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="weather-card" id="weatherCard">
+    <div class="location">📍 Phoenix, USA</div>
+    <div class="weather-icon">⚡</div>
+    <div class="temperature" id="temp">38°C</div>
+    <div class="description" id="desc">Thunderstorms & Lightning</div>
+    <!-- Add a real buzz sound file in the same folder and name it buzz.mp3 -->
+    <audio id="alertSound" src="buzz.mp3" preload="auto"></audio>
+  </div>
+
+  <script>
+    window.onload = function () {
+      const tempEl = document.getElementById('temp');
+      const descEl = document.getElementById('desc');
+      const card = document.getElementById('weatherCard');
+      const alertSound = document.getElementById('alertSound');
+
+      const tempValue = parseInt(tempEl.textContent);
+      const weatherDesc = descEl.textContent.toLowerCase();
+
+      const isHot = tempValue >= 35;
+      const hasLightning = weatherDesc.includes("lightning");
+
+      if (isHot || hasLightning) {
+        let msg = "⚠️ Weather Alert: ";
+        if (isHot) msg += `High temperature (${tempValue}°C). `;
+        if (hasLightning) msg += "Lightning detected. Stay indoors!";
+
+        // Add alert styling
+        card.classList.add("alert");
+
+        // Play sound (optional, requires user interaction in some browsers)
+        alertSound.play().catch(() => {
+          console.log("Sound playback failed (browser may block auto-play).");
+        });
+
+        // Show alert
+        alert(msg);
+      }
+    };
+  </script>
+
+</body>
+</html>
